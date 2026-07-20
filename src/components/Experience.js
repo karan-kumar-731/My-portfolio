@@ -1,54 +1,90 @@
 import React from "react";
+import { FaBriefcase, FaCheckCircle } from "react-icons/fa";
+import SectionHeader from "./ui/SectionHeader";
+import Reveal from "./ui/Reveal";
+
+const EXPERIENCE = [
+  {
+    role: "Full-Stack Developer",
+    company: "Corot Systems Pvt. Ltd.",
+    period: "Dec 2025 — Present",
+    type: "Lucknow, India · Full-time",
+    points: [
+      "Engineer core modules of a large-scale, multi-tenant School ERP — admissions, attendance, fee collection, exam results, and timetable scheduling — across multiple interconnected workflows.",
+      "Design and implement Java Spring Boot REST APIs backed by PostgreSQL, applying complex SQL joins, relational data modeling, and RBAC to secure multi-role access.",
+      "Build responsive, production-grade UI in React.js and TypeScript, owning the full deployment lifecycle end to end.",
+      "Package React builds and Spring Boot JARs and deploy to production Linux servers over SSH (MobaXterm), resolving CORS and environment configuration issues.",
+      "Adopt AI-assisted development (Claude, GitHub Copilot, Cursor) to raise delivery velocity while expanding into Go (Gin) for microservices.",
+    ],
+  },
+  {
+    role: "Full-Stack Developer Intern",
+    company: "Pragyavani Solutions LLP",
+    period: "Mar 2025 — May 2025",
+    type: "Lucknow, India · Internship",
+    points: [
+      "Built a full-stack CRM/HRMS platform (React.js, Node.js, Express.js, MySQL, MongoDB) managing employee records, client interactions, vendor details, and task assignments; deployed on IIS Server.",
+      "Implemented RBAC for Admin, Employee, and Vendor roles across the platform.",
+      "Shipped client-facing deliverables, including school websites and a cold-storage management system.",
+    ],
+  },
+];
 
 const Experience = () => (
-  <section
-    id="experience"
-    className="py-16 px-4 sm:px-6 md:px-12 bg-gray-50 min-h-screen"
-  >
-    <h2 className="text-3xl sm:text-4xl font-bold text-blue-700 mb-10 text-center">
-      Experience
-    </h2>
+  <section id="experience" className="section scroll-mt-24 py-24">
+    <SectionHeader
+      eyebrow="Career"
+      title="Experience"
+      subtitle="Building and shipping real products — with measurable impact for the teams and users who rely on them."
+    />
 
-    <div className="bg-white rounded-xl shadow-lg p-6 sm:p-8 hover:shadow-xl transition duration-300">
-      <span className="block font-semibold text-xl sm:text-2xl mb-3 text-blue-900">
-        Full Stack Developer Intern
-      </span>
-      <span className="text-gray-500 text-sm sm:text-base mb-4 block">
-        Pragyavani Solutions (Remote) | Feb 2025 – May 2025
-      </span>
+    <div className="relative mx-auto max-w-3xl">
+      {/* Timeline spine */}
+      <div className="absolute left-4 top-2 hidden h-full w-px bg-gradient-to-b from-brand-500/60 via-accent-violet/40 to-transparent sm:block" />
 
-      <ul className="list-disc ml-5 sm:ml-6 space-y-3 text-gray-700 text-sm sm:text-base">
-        <li>
-          Contributed to the development of a comprehensive internal company
-          management system by building dynamic dashboards, secure
-          authentication flows, and form-based modules.
-        </li>
-        <li>
-          Built scalable and reusable frontend components using{" "}
-          <strong>React.js</strong> with responsive design principles,
-          ensuring smooth user experience across mobile and desktop devices.
-        </li>
-        <li>
-          Designed and implemented secure and efficient{" "}
-          <strong>RESTful APIs</strong> using <strong>Express.js</strong>,
-          handling complex data manipulation and seamless frontend-backend
-          communication.
-        </li>
-        <li>
-          Managed data operations using <strong>MongoDB</strong>, enabling
-          real-time data updates and optimized queries for performance.
-        </li>
-        <li>
-          Collaborated closely with the UI/UX and backend teams in an Agile
-          environment, attending regular stand-ups and code reviews to ensure
-          timely and high-quality deliverables.
-        </li>
-        <li>
-          Gained hands-on experience in full-stack development, deployment,
-          API integration, and real-world debugging across multiple modules
-          in a production-grade application.
-        </li>
-      </ul>
+      <div className="space-y-8">
+        {EXPERIENCE.map((job, i) => (
+          <Reveal
+            key={job.company}
+            delay={i * 100}
+            className="relative sm:pl-14"
+          >
+            {/* Node */}
+            <span className="absolute left-0 top-1.5 hidden h-9 w-9 place-items-center rounded-full border border-brand-400/40 bg-ink-900 text-brand-300 shadow-glow sm:grid">
+              <FaBriefcase className="text-xs" />
+            </span>
+
+            <div className="glass card-hover rounded-2xl p-6 sm:p-7">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <h3 className="text-lg font-semibold text-white sm:text-xl">
+                    {job.role}
+                  </h3>
+                  <p className="mt-0.5 font-medium text-brand-300">
+                    {job.company}
+                  </p>
+                </div>
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-medium text-slate-400">
+                  {job.period}
+                </span>
+              </div>
+
+              <span className="mt-2 inline-block text-xs uppercase tracking-wide text-accent-cyan/80">
+                {job.type}
+              </span>
+
+              <ul className="mt-4 space-y-3">
+                {job.points.map((p, idx) => (
+                  <li key={idx} className="flex gap-3 text-sm leading-relaxed text-slate-300">
+                    <FaCheckCircle className="mt-1 shrink-0 text-brand-400/80" />
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        ))}
+      </div>
     </div>
   </section>
 );
